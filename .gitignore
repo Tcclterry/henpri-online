@@ -1,0 +1,11 @@
+node_modules/
+emsdk/
+web/assets/
+web/build/
+web/test-output/
+web/state/
+web/site/
+web/__pycache__/
+web/cloudflare/public/
+*.log
+*.tmp

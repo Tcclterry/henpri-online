@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>HENPRI · 进入前确认</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="返回启动页">
+      <span class="brand-mark">H</span>
+      <span class="brand-word">HENPRI</span>
+    </a>
+    <div class="topbar-meta">
+      <a class="tag tag-link" href="https://github.com/Tcclterry/henpri-online" target="_blank" rel="noopener noreferrer">GitHub · Star ★</a>
+      <a class="tag tag-link" href="./about.html">技术说明 / 关于</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="setup-view" class="setup-view">
+      <div class="hero gate-hero">
+        <p class="eyebrow"><span>ADULTS ONLY</span><span>18+</span></p>
+        <h1 class="gate-title">进入<br><span class="accent">HENPRI</span></h1>
+
+        <div class="notice disclaimer-box" aria-labelledby="disclaimer-title">
+          <span class="notice-mark" aria-hidden="true">!</span>
+          <div>
+            <h2 id="disclaimer-title">免责声明</h2>
+            <p id="hero-lead"><strong>本网站只用于学习，非商业盈利。</strong>游戏及相关素材的版权归原作者及权利方所有。</p>
+            <p id="hero-notice-text">本网站内容为成人向作品，仅限已满 18 岁的用户访问。</p>
+          </div>
+        </div>
+
+        <p class="about-link"><a class="btn btn-ghost" href="./about.html">查看技术说明 / 关于本页 →</a></p>
+        <p class="repo-link"><a href="https://github.com/Tcclterry/henpri-online" target="_blank" rel="noopener noreferrer">在 GitHub 上看项目 / 点个 Star ★</a></p>
+      </div>
+
+      <aside class="boot-card gate-card" aria-labelledby="boot-title">
+        <div class="card-index">START <span>// 18+</span></div>
+        <h2 id="boot-title">开始前请确认</h2>
+
+        <ol class="boot-steps" hidden>
+          <li><span id="step-2-label">启动</span><p id="step-2-text">浏览器按需读取在线资源并运行原生核心。</p></li>
+          <li><span id="step-3-label">游玩</span><p id="step-3-text">无需下载整包；首次进入先选择简体中文。</p></li>
+        </ol>
+
+        <label class="age-row" for="age-confirm">
+          <input id="age-confirm" type="checkbox">
+          <span class="checkbox-ui" aria-hidden="true"></span>
+          <span id="age-text">我已满 18 岁，并了解这是仅限成年人的在线试玩</span>
+        </label>
+        <label class="age-row unlock-row" for="unlock-all">
+          <input id="unlock-all" type="checkbox">
+          <span class="checkbox-ui" aria-hidden="true"></span>
+          <span>全章节解锁（跳过正常解锁进度，可选）</span>
+        </label>
+
+        <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+        <div class="button-row">
+          <button id="pick-button" class="btn btn-ghost" type="button" disabled hidden>选择游戏文件夹</button>
+          <button id="start-button" class="btn btn-primary" type="button" disabled><span id="start-label">进入在线试玩</span> <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div id="file-summary" class="file-summary" aria-live="polite">
+          <span class="summary-dot"></span>
+          <span id="file-summary-text">在线模式 · 资源按需加载</span>
+        </div>
+
+        <p class="first-run-note"><strong>首次进入：</strong>选择简体中文 → 确认 → 品牌 Logo → 标题画面点击 <code>NEW GAME</code>。</p>
+        <p class="mode-switch-row"><a id="mode-switch" class="mode-switch" href="?local=1">本地目录调试模式</a></p>
+
+        <div class="card-foot" hidden>
+          <span>运行平台：Chromium（桌面 / Android Chrome）</span>
+          <span id="resource-foot">资源读取：按需</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="player-view" class="player-view" hidden>
+      <div class="player-toolbar">
+        <div class="player-title">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>HENPRI · 浏览器原生试玩</span>
+          <span id="stage-dim" class="mono">1600×900</span>
+          <span id="audio-diag" class="mono" aria-live="off"></span>
+        </div>
+        <div class="player-actions">
+          <button id="save-export-button" class="btn btn-small btn-ghost" type="button" disabled title="把浏览器内的 HENPRI 存档打包成 JSON 文件下载">导出存档</button>
+          <button id="save-import-button" class="btn btn-small btn-ghost" type="button" disabled title="从导出的 HENPRI 存档文件恢复（会覆盖同名存档并刷新）">导入存档</button>
+          <input id="save-import-input" type="file" hidden>
+          <button id="pause-button" class="btn btn-small btn-ghost" type="button">暂停</button>
+          <button id="fullscreen-button" class="btn btn-small btn-ghost" type="button">全屏</button>
+          <button id="restart-button" class="btn btn-small btn-ghost" type="button">重新选择</button>
+        </div>
+      </div>
+
+      <div id="stage-frame" class="stage-frame">
+        <div id="stage-rotator" class="stage-rotator">
+          <canvas id="game-canvas" width="1600" height="900" tabindex="0" aria-label="HENPRI 游戏画面"></canvas>
+          <div id="stage-overlay" class="stage-overlay" role="status" aria-live="polite">
+            <div class="loader" aria-hidden="true"></div>
+            <p id="overlay-title">正在准备浏览器原生核心…</p>
+            <small id="overlay-detail">首次启动会加载运行核心与首屏资源</small>
+            <div id="overlay-actions" class="overlay-actions" hidden>
+              <button id="overlay-back" class="btn btn-small btn-primary" type="button">返回启动页</button>
+            </div>
+          </div>
+        </div>
+        <button id="fullscreen-exit-button" class="btn btn-small btn-ghost fullscreen-exit" type="button">退出全屏</button>
+      </div>
+
+      <div class="hints">
+        <span><kbd>点击</kbd> 推进 / 确认</span>
+        <span><kbd>Esc</kbd> 菜单</span>
+        <span><kbd>A</kbd> 自动 · <kbd>S</kbd> 快进</span>
+        <span><kbd>Ctrl</kbd> 按住快进</span>
+        <span><kbd>F1</kbd> 快存 · <kbd>F2</kbd> 快读</span>
+        <span><kbd>存档</kbd> 导出 / 导入（也可拖放存档 JSON）</span>
+        <span><kbd>F11</kbd> 或「全屏」按钮进入全屏</span>
+      </div>
+    </section>
+
+    <details class="log-panel" id="log-panel" hidden>
+      <summary><span>运行日志</span><span id="log-count">0 lines</span></summary>
+      <pre id="log-output" aria-live="polite"></pre>
+    </details>
+  </main>
+
+  <footer class="footer">
+    <span>非官方在线移植原型 · 仅供学习交流，非商业盈利</span>
+    <span><a class="footer-link" href="https://github.com/Tcclterry/henpri-online" target="_blank" rel="noopener noreferrer">GitHub 项目页</a> · <a class="footer-link" href="./about.html">技术说明 / 关于本页 →</a></span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
